@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Maha 🎂</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:radial-gradient(circle at top,#1a0026,#000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+  color:white;
+}
+
+/* Stars */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  opacity:.8;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.2;}
+  to{opacity:1;}
+}
+
+/* Flowers */
+.flower{
+  position:absolute;
+  font-size:22px;
+  animation:fall linear infinite;
+  opacity:.85;
+}
+@keyframes fall{
+  from{transform:translateY(-10vh) rotate(0deg);}
+  to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* Card */
+.card{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(12px);
+  padding:25px 20px;
+  border-radius:30px;
+  text-align:center;
+  width:95%;
+  max-width:420px;
+  box-shadow:0 0 50px rgba(255,77,109,0.4);
+  animation:fadeIn 1.5s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h1{color:#ff77a9;margin-bottom:15px;}
+p{color:#eee;font-size:16px;}
+
+/* Buttons */
+button{
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+  border-radius:12px;
+  border:none;
+  background:#ff4d8d;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{transform:scale(1.05);background:#ff2f75;}
+
+.hidden{display:none;}
+
+/* Letter style */
+#loveMsg{
+  font-size:17px;
+  margin-top:15px;
+  min-height:180px;
+  line-height:1.6;
+  color:#333;
+  background:#fff9dc;
+  padding:15px 20px;
+  border-radius:15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  text-align:left;
+  white-space:pre-wrap;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Heart photo frame */
+.photo{
+  width:220px; /* bigger photo */
+  height:220px;
+  margin:15px auto;
+  background:url("maha.jpg") center/cover no-repeat;
+  clip-path:polygon(
+    50% 90%, 0% 45%, 15% 20%, 35% 5%, 50% 20%,
+    65% 5%, 85% 20%, 100% 45%
+  );
+  box-shadow:0 0 35px rgba(255,105,180,0.8);
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+  from{box-shadow:0 0 15px rgba(255,105,180,0.5);}
+  to{box-shadow:0 0 45px rgba(255,105,180,1);}
+}
+
+/* Fireworks */
+.firework{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#ff4d8d;
+  animation:explode 1s ease-out forwards;
+}
+@keyframes explode{
+  from{transform:scale(1);opacity:1;}
+  to{transform:translate(var(--x), var(--y)) scale(0.2);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<script>
+/* Stars */
+for(let i=0;i<80;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.animationDuration=(1+Math.random()*2)+"s";
+  document.body.appendChild(s);
+}
+
+/* Floating flowers */
+const flowersArray=["🌸","🌺","🌹","💐"];
+for(let i=0;i<20;i++){
+  let f=document.createElement("div");
+  f.className="flower";
+  f.innerHTML=flowersArray[Math.floor(Math.random()*flowersArray.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDuration=(6+Math.random()*6)+"s";
+  f.style.fontSize=(18+Math.random()*12)+"px";
+  document.body.appendChild(f);
+}
+</script>
+
+<div class="card">
+<h1>🎂 Happy Birthday Maha</h1>
+
+<div class="photo"></div>
+
+<p>You are the most beautiful part of my life 💕</p>
+
+<button onclick="showQuestion()">Open My Surprise ✨</button>
+
+<div id="question" class="hidden">
+  <p style="margin-top:15px;">Will you stay with me forever? ❤️</p>
+  <button id="yesBtn" onclick="yesLove()">YES 😍</button>
+  <button id="noBtn">NO 😌</button>
+  <div id="loveMsg"></div>
+</div>
+</div>
+
+<script>
+function showQuestion(){
+  document.getElementById("question").classList.remove("hidden");
+}
+
+const message = `Happy birthday to the most amazing girlfriend in the world! 🎂❤️
+
+You bring so much joy, love, and happiness into my life, and I am truly grateful for every moment we share together.
+
+On your special day, I wish you nothing but the very best — may all your dreams come true, and may your heart always be filled with love, laughter, and endless happiness.
+
+I love you more than words can ever express.
+Happy birthday, my love. 💕`;
+
+/* Typing effect */
+function typeMessage(text){
+  const el=document.getElementById("loveMsg");
+  el.innerHTML="";
+  let i=0;
+
+  function typing(){
+    if(i<text.length){
+      el.innerHTML += text.charAt(i)==="\n" ? "<br>" : text.charAt(i);
+      i++;
+      setTimeout(typing,40);
+    } else {
+      flowerRain(50); // flower rain after message
+    }
+  }
+  typing();
+}
+
+/* YES button */
+function yesLove(){
+  typeMessage(message);
+  launchFireworks();
+}
+
+/* NO button */
+const noBtn = document.getElementById("noBtn");
+const card = document.querySelector(".card");
+
+noBtn.addEventListener("mouseover", () => {
+  const cardWidth = card.clientWidth - noBtn.clientWidth;
+  const cardHeight = card.clientHeight - noBtn.clientHeight;
+  const newX = Math.random()*cardWidth;
+  const newY = Math.random()*cardHeight;
+  noBtn.style.position="absolute";
+  noBtn.style.left = newX+"px";
+  noBtn.style.top = newY+"px";
+  noBtn.style.transition = "0.2s";
+  noBtn.style.transform = "rotate("+(Math.random()*30-15)+"deg)";
+  setTimeout(()=>{ noBtn.style.transform="rotate(0deg)"; },200);
+});
+
+noBtn.addEventListener("click", () => {
+  alert("😏 Nope! You can’t say NO! Click YES to see your surprise ❤️");
+});
+
+/* Fireworks */
+function launchFireworks(){
+  for(let i=0;i<40;i++){
+    const fw=document.createElement("div");
+    fw.className="firework";
+    const x=(Math.random()*200-100)+"px";
+    const y=(Math.random()*200-100)+"px";
+    fw.style.setProperty("--x",x);
+    fw.style.setProperty("--y",y);
+    fw.style.left=Math.random()*100+"vw";
+    fw.style.top=Math.random()*100+"vh";
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),1000);
+  }
+}
+
+/* Flower rain after message */
+function flowerRain(count){
+  const flowers=["🌸","🌺","🌹","💐"];
+  for(let i=0;i<count;i++){
+    const f=document.createElement("div");
+    f.className="flower";
+    f.innerHTML = flowers[Math.floor(Math.random()*flowers.length)];
+    f.style.left = Math.random()*100+"vw";
+    f.style.top = "-10vh";
+    f.style.fontSize = (18+Math.random()*18)+"px";
+    f.style.animationDuration = (4+Math.random()*4)+"s";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),8000);
+  }
+}
+</script>
+
+</body>
+</html>
